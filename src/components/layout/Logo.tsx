@@ -22,6 +22,8 @@ interface LogoProps {
   wordmarkClassName?: string;
   /** Draw the plane in once on mount (pop wings, draw trail and fold). Static by default; reduced motion shows the finished mark. */
   animate?: boolean;
+  /** Gentle idle float of the plane (hero only: keep to one looping motif per screen). */
+  float?: boolean;
 }
 
 // Heights are for the whole lockup box (the plane fills about 70% of it).
@@ -50,10 +52,11 @@ export function Logo({
   size = "md",
   wordmarkClassName = "text-foreground",
   animate = false,
+  float = false,
 }: LogoProps) {
   const uid = React.useId().replace(/:/g, "");
   const folioId = `${uid}-folio`;
-  const anim = animate ? " logo-plane-anim" : "";
+  const anim = (animate ? " logo-plane-anim" : "") + (float ? " logo-plane-float" : "");
 
   // Outlines follow the text colour; the lower wing and the trail use the accent token. All flat.
   const plane = (
@@ -62,7 +65,7 @@ export function Logo({
         d={PLANE_TRAIL}
         pathLength={1}
         fill="none"
-        className="stroke-accent logo-plane-draw"
+        className="stroke-accent logo-plane-draw logo-plane-trail"
         style={{ "--i": 0 } as React.CSSProperties}
         strokeWidth={PLANE_STROKE.trail}
       />
@@ -95,7 +98,7 @@ export function Logo({
 
   if (!showWordmark) {
     return (
-      <span className={`inline-flex select-none text-foreground ${className}`}>
+      <span className={`logo-root inline-flex select-none text-foreground ${className}`}>
         <svg
           viewBox={PLANE_SYMBOL_VIEWBOX}
           role="img"
@@ -110,7 +113,7 @@ export function Logo({
   }
 
   return (
-    <span className={`inline-flex select-none ${wordmarkClassName} ${className}`}>
+    <span className={`logo-root inline-flex select-none ${wordmarkClassName} ${className}`}>
       <svg
         viewBox={`0 0 ${LOGO_VIEWBOX.width} ${LOGO_VIEWBOX.height}`}
         role="img"

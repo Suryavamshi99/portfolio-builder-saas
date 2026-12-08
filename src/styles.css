@@ -194,3 +194,63 @@ a[role="button"]:active:not(:disabled) {
   .logo-plane-anim .logo-plane-pop { animation: none; opacity: 1; }
   .logo-plane-anim .logo-plane-draw { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Logo: hover = the plane lifts and tilts and its trail is redrawn. Hero (float) = a slow idle drift. */
+.logo-plane { transform-box: fill-box; transform-origin: center; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.logo-root:hover .logo-plane:not(.logo-plane-float) { transform: translate(5%, -7%) rotate(-7deg); }
+.logo-root:hover .logo-plane-trail { stroke-dasharray: 1 1; animation: logo-plane-draw-hover 0.7s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes logo-plane-draw-hover { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.logo-plane-float { animation: logo-plane-float 4.5s ease-in-out 1.6s infinite; }
+@keyframes logo-plane-float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(2%, -9%) rotate(-4deg); }
+}
+
+/* Plane loader: flies a wavy trail that draws itself, then rubs out (1.8s loop). */
+.plane-loader-box { position: relative; width: 160px; height: 56px; }
+.plane-loader-sm .plane-loader-box { width: 96px; height: 34px; }
+.plane-loader-trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plane-loader-trail path { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: plane-trail 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.plane-loader-plane {
+  position: absolute; left: 0; top: 0; width: 28px; height: 20px; margin: -14px 0 0 -14px;
+  offset-rotate: 0deg; offset-distance: 0%; color: rgb(var(--foreground));
+  animation: plane-fly 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.plane-loader-sm .plane-loader-plane { width: 18px; height: 13px; margin: -9px 0 0 -9px; }
+.plane-loader-plane svg { width: 100%; height: 100%; overflow: visible; transform: rotate(-8deg); }
+@keyframes plane-trail {
+  0% { stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 1; }
+  55% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; }
+  99% { stroke-dashoffset: -1; opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes plane-fly {
+  0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; }
+  55% { offset-distance: 100%; opacity: 1; } 80% { offset-distance: 100%; opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Page transition: the new page grows out of the last pointer position (set in __root). */
+::view-transition-old(root) { animation: brand-out 0.25s ease both; }
+::view-transition-new(root) { animation: brand-wipe 0.55s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes brand-out { to { opacity: 0; } }
+@keyframes brand-wipe {
+  from { clip-path: circle(0 at var(--x, 50%) var(--y, 40%)); }
+  to { clip-path: circle(150% at var(--x, 50%) var(--y, 40%)); }
+}
+
+/* Buttons: press squash, and arrows nudge forward on hover. */
+button:not(:disabled):active, a[class*="rounded-full"]:active { transform: scale(0.97); }
+button svg.lucide-arrow-right, a svg.lucide-arrow-right { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+button:hover svg.lucide-arrow-right, a:hover svg.lucide-arrow-right { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-plane { transition: none; }
+  .logo-root:hover .logo-plane:not(.logo-plane-float) { transform: none; }
+  .logo-root:hover .logo-plane-trail { animation: none; }
+  .logo-plane-float { animation: none; }
+  .plane-loader-trail path { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .plane-loader-plane { animation: none; offset-distance: 100%; opacity: 1; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  button:not(:disabled):active, a[class*="rounded-full"]:active { transform: none; }
+  button:hover svg.lucide-arrow-right, a:hover svg.lucide-arrow-right { transform: none; }
+}

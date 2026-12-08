@@ -10,6 +10,8 @@ export const getRouter = () => {
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    // Brand page transition (see styles.css): the new page grows out of the pointer. Falls back to a normal navigation.
+    defaultViewTransition: true,
   });
 
   return router;

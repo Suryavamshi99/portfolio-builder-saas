@@ -9,6 +9,7 @@ import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Loader2, ArrowLeft, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 import { Logo } from "@/components/layout/Logo";
+import { PlaneLoader } from "@/components/ui/plane-loader";
 
 
 export const Route = createFileRoute("/login")({
@@ -124,7 +125,7 @@ function LoginRoute() {
   if (authLoading || user) {
     return (
       <div className="flex min-h-[80vh] items-center justify-center" role="status" aria-label="Signing you in">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
+        <PlaneLoader size="sm" label="Signing you in…" />
       </div>
     );
   }
