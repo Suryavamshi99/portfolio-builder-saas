@@ -1,6 +1,8 @@
 # Shipfolio — Logo Guidelines
 
-## 1. The logo
+> **2026-12-08: the symbol is now the scribble paper plane.** The leaf-and-chevron symbol below is retired from the product (site header, favicon, app icons, social image). The wordmark ("ship" + Aurora "folio"), colours and clear-space rules still apply. Masters are in `scribble/`; the React component is `src/components/layout/Logo.tsx` with artwork in `logo-plane.ts`; regenerate favicons, app icons and the social image with `node scripts/build-logo-assets.mjs`. The plane is flat (no gradient): outlines in ink (or `currentColor`), lower wing and trail in Aurora Blue. The old files in `svg/` and `png/` are kept for reference only. Generated art, not trademark-cleared: search before commercial use.
+
+## 1. The logo (original leaf mark, retired)
 - **Idea:** a leaf (a *folio*, a leaf of paper) with an upward chevron. A page, launched. The mark says the product name: folio + ship.
 - **Versions:** horizontal lockup (primary) · stacked lockup · symbol only · wordmark only.
 - **Colour:** the *Aurora* gradient (blue → cyan → mint). Flat one-colour versions exist for every place a gradient does not work.

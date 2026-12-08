@@ -169,3 +169,28 @@ a[role="button"]:active:not(:disabled) {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+/* Logo: the scribble plane draws in once when <Logo animate /> mounts. Static (finished) otherwise
+   and under reduced motion. Only transform, opacity and stroke-dashoffset animate. */
+.logo-plane-anim .logo-plane-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: logo-plane-pop 0.5s calc(var(--i) * 0.22s) cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.logo-plane-anim .logo-plane-draw {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: logo-plane-draw 0.6s calc(var(--i) * 0.22s) cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes logo-plane-pop {
+  from { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes logo-plane-draw {
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-plane-anim .logo-plane-pop { animation: none; opacity: 1; }
+  .logo-plane-anim .logo-plane-draw { animation: none; stroke-dashoffset: 0; }
+}
