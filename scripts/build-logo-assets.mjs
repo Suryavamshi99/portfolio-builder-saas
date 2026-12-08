@@ -10,7 +10,7 @@ const logoPaths = fs.readFileSync("src/components/layout/logo-paths.ts", "utf8")
 const gp = (n) => logoPaths.match(new RegExp(`export const ${n} = "([^"]+)"`))[1];
 const SHIP = gp("SHIP_PATH"), FOLIO = gp("FOLIO_PATH");
 
-const PAPER = "#14110E", INK = "#F5EFE4", ACC = "#E9573C";
+const PAPER = "#1A1114", INK = "#FFF0EC", ACC = "#D6536D";
 const W = { wing: 34, fold: 27, trail: 26 };
 const plane = ({ ink = INK, accent = ACC, trail = true, flat = false } = {}) =>
   `<g stroke-linecap="round" stroke-linejoin="round">` +

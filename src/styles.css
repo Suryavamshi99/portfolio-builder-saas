@@ -33,6 +33,9 @@
   --color-warning: rgb(var(--warning));
   --color-warning-foreground: rgb(var(--warning-foreground));
 
+  --color-pink: rgb(var(--pink));
+  --color-gold: rgb(var(--gold));
+
   --font-display: "Bricolage Grotesque", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -48,21 +51,25 @@
  * The old dark palette stays under .dark but the site no longer applies it.
  */
 :root {
-  /* Paper, ink, one rocket-red accent. No blues, cyans or greens in the brand. */
-  --background: 250 246 238;        /* Paper #FAF6EE */
-  --foreground: 27 23 19;           /* Ink #1B1713 */
-  --card: 255 252 246;
-  --card-foreground: 27 23 19;
-  --border: 231 224 211;
-  --ring: 200 52 29;
-  --muted: 242 236 225;
-  --muted-foreground: 108 100 90;
-  --primary: 27 23 19;
-  --primary-foreground: 250 246 238;
-  --secondary: 242 236 225;
-  --secondary-foreground: 27 23 19;
-  --accent: 200 52 29;              /* Rocket red #C8341D (white text 5.3:1) */
-  --accent-foreground: 255 255 255;
+  /* Brand palette: rose D6536D, pink FFA2B6, gold EFB11D, on warm paper and ink. */
+  --pink: 255 162 182;              /* #FFA2B6 */
+  --gold: 239 177 29;               /* #EFB11D */
+
+  --background: 255 249 244;        /* Paper #FFF9F4 */
+  --foreground: 36 22 26;           /* Ink #24161A */
+  --card: 255 253 250;
+  --card-foreground: 36 22 26;
+  --border: 240 222 220;
+  --ring: 214 83 109;
+  --muted: 250 238 234;
+  --muted-foreground: 112 92 98;
+  --primary: 36 22 26;
+  --primary-foreground: 255 249 244;
+  --secondary: 250 238 234;
+  --secondary-foreground: 36 22 26;
+  --accent: 214 83 109;             /* Rose #D6536D (ink text on it is 4.6:1) */
+  --accent-foreground: 36 22 26;
+  --accent-text: 168 48 76;         /* Deeper rose for small accent text (5.6:1 on paper) */
   --destructive: 153 27 27;
   --destructive-foreground: 255 255 255;
   --success: 63 98 18;
@@ -72,26 +79,32 @@
 }
 
 .dark {
-  --background: 20 17 14;           /* Night paper #14110E */
-  --foreground: 245 239 228;        /* Warm paper #F5EFE4 */
-  --card: 30 26 22;
-  --card-foreground: 245 239 228;
-  --border: 52 46 40;
-  --ring: 233 87 60;
-  --muted: 30 26 22;
-  --muted-foreground: 168 158 144;
-  --primary: 245 239 228;
-  --primary-foreground: 20 17 14;
-  --secondary: 46 40 34;
-  --secondary-foreground: 245 239 228;
-  --accent: 233 87 60;              /* Rocket red on dark #E9573C */
-  --accent-foreground: 20 17 14;
+  --background: 26 17 20;           /* Night paper #1A1114 */
+  --foreground: 255 240 236;
+  --card: 38 26 30;
+  --card-foreground: 255 240 236;
+  --border: 64 46 52;
+  --ring: 255 162 182;
+  --muted: 38 26 30;
+  --muted-foreground: 190 168 174;
+  --primary: 255 240 236;
+  --primary-foreground: 26 17 20;
+  --secondary: 54 38 44;
+  --secondary-foreground: 255 240 236;
+  --accent: 226 99 125;             /* Rose, lifted for dark paper */
+  --accent-foreground: 26 17 20;
+  --accent-text: 255 162 182;       /* Pink for small accent text on dark */
   --destructive: 248 113 113;
-  --destructive-foreground: 20 17 14;
+  --destructive-foreground: 26 17 20;
   --success: 163 190 110;
-  --success-foreground: 20 17 14;
-  --warning: 251 191 36;
-  --warning-foreground: 20 17 14;
+  --success-foreground: 26 17 20;
+  --warning: 239 177 29;
+  --warning-foreground: 26 17 20;
+}
+
+/* Small accent text uses the deeper rose so it stays readable; fills keep the true brand rose. */
+.text-accent {
+  color: rgb(var(--accent-text));
 }
 
 html,
@@ -140,8 +153,8 @@ a[role="button"]:active:not(:disabled) {
 
 /* Key terms are highlighted like a marker pen, as in the reference design. */
 .mark {
-  /* Flat marker underline in the accent. */
-  background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
+  /* Flat marker underline in gold. */
+  background-image: linear-gradient(rgb(var(--gold)), rgb(var(--gold)));
   background-repeat: no-repeat;
   background-position: 0 92%;
   background-size: 100% 0.2em;

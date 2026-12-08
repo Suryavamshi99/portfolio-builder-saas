@@ -1,19 +1,21 @@
 /**
- * Hero animation: a paper resume folds into a paper rocket, launches, and lands
- * as a live portfolio site. One 12-second CSS timeline, flat colours only
- * (paper, ink, rocket red), animating transform / opacity / stroke-dashoffset.
+ * Hero animation: a paper resume folds into a paper plane, flies off trailing a
+ * scribble, and lands as a live portfolio site. One 12-second CSS timeline, flat colours only
+ * (paper, ink, rose, pink, gold), animating transform / opacity / stroke-dashoffset.
  *
- * Reduced motion shows the finished frame: the live site and its caption.
+ * Reduced motion shows the finished frame: the live site.
  * Every keyframe is generated below from the beats in the TIMELINE comment, so
  * the percentages stay in one place.
  *
  * TIMELINE (percent of 12s)
  *   0-5    sheet drops in          5-13   resume lines draw
- *   16-25  top corners fold        26-31  side flaps fold behind
- *   31-37  fins and porthole pop   40-47  engine lights, rumble, ground puffs
+ *   16-25  top corners fold        26-36  slanted edges fold to the centre
+ *   36-40  the dart turns side-on  40-46  plane appears, scribble trail draws
  *   46-70  flight to the browser   70-79  site builds, LIVE badge pops
  *   79-91  hold                    91-98  fade out, loop
  */
+import { PLANE_FOLD, PLANE_LOWER_WING, PLANE_TRAIL, PLANE_UPPER_WING } from "@/components/layout/logo-plane";
+
 const T = 12; // seconds
 
 type Stop = [number, string];
@@ -50,7 +52,7 @@ const P: [number, number][] = [
   [0, 0],
   [0, -170],
   [220, -190],
-  [420, -35],
+  [420, -25],
 ];
 const bez = (u: number) => {
   const m = 1 - u;
@@ -144,8 +146,14 @@ for (const [side, angle] of [
   ]);
 }
 
-// Fold 2: the side flaps fold away behind the body.
-anim(".dh-gc", [
+// Fold 2: the slanted edges fold in to the centre line (red nose pieces fold with them).
+anim(".dh-gk", [
+  [0, hide],
+  [25.9, hide],
+  [26, show],
+  [100, show],
+]);
+anim(".dh-foldline", [
   [0, hide],
   [25.9, hide],
   [26, show],
@@ -153,71 +161,49 @@ anim(".dh-gc", [
 ]);
 anim(".dh-crease", [
   [0, hide],
-  [25.9, hide],
-  [26, show],
+  [35.9, hide],
+  [36, show],
   [100, show],
 ]);
-for (const [side, x] of [
-  ["L", -25],
-  ["R", 25],
-] as const) {
-  anim(`.dh-gs${side}`, [
-    [0, `${hide};${vert(x, 1)}`],
-    [25.9, `${hide};${vert(x, 1)}`],
-    [26, `${show};${vert(x, 1)};${EASE_IO}`],
-    [31, `${show};${vert(x, 0)}`],
-    [31.1, `${hide};${vert(x, 0)}`],
+for (const side of ["L", "R"] as const) {
+  const angle = side === "L" ? 112.5 : 67.5;
+  anim(`.dh-gw${side}`, [
+    [0, `${hide};${diag(angle, 1)}`],
+    [25.9, `${hide};${diag(angle, 1)}`],
+    [26, `${show};${diag(angle, 1)};${EASE_IN}`],
+    [30.5, `${show};${diag(angle, 0)}`],
+    [30.6, `${hide};${diag(angle, 0)}`],
     [100, hide],
   ]);
-}
-
-// Fins and porthole pop.
-for (const [side, x] of [
-  ["L", -25],
-  ["R", 25],
-] as const) {
-  anim(`.dh-fin${side}`, [
-    [0, `${hide};${pivot(x, 50, 0)}`],
-    [31, `${hide};${pivot(x, 50, 0)}`],
-    [31.1, `${show};${pivot(x, 50, 0)};${SPRING}`],
-    [36, `${show};${pivot(x, 50, 1)}`],
-    [100, `${show};${pivot(x, 50, 1)}`],
+  anim(`.dh-wb${side}`, [
+    [0, `${hide};${diag(angle, 0)}`],
+    [30.5, `${hide};${diag(angle, 0)}`],
+    [30.6, `${show};${diag(angle, 0)};${EASE_OUT}`],
+    [35.5, `${show};${diag(angle, -1)}`],
+    [100, `${show};${diag(angle, -1)}`],
   ]);
 }
-anim(".dh-port", [
-  [0, `${hide};${pivot(0, -5, 0)}`],
-  [33, `${hide};${pivot(0, -5, 0)}`],
-  [33.1, `${show};${pivot(0, -5, 0)};${SPRING}`],
-  [37, `${show};${pivot(0, -5, 1)}`],
-  [100, `${show};${pivot(0, -5, 1)}`],
-]);
 
-// Engine: the flame lights, the rocket rumbles, smoke puffs spread on the pad.
-const flame = (s: number) => `transform:translate(0px,82px) scale(1,${s}) translate(0px,-82px)`;
-anim(".dh-flame", [
-  [0, `${hide};${flame(0)}`],
-  [40, `${hide};${flame(0)}`],
-  [40.1, `${show};${flame(0)};${SPRING}`],
-  [43.5, `${show};${flame(1)}`],
-  [70, `${show};${flame(1)}`],
-  [71.5, `${hide};${flame(1)}`],
-  [100, hide],
+// The folded dart turns side-on, then hands over to the finished plane.
+anim(".dh-turn", [
+  [0, `${show};transform:scale(1,1)`],
+  [36.5, `${show};transform:scale(1,1);${EASE_IO}`],
+  [39.8, `${show};transform:scale(.6,1)`],
+  [40.5, `${hide};transform:scale(.6,1)`],
+  [100, `${hide};transform:scale(.6,1)`],
 ]);
-const rumble: Stop[] = [[0, "transform:translateX(0px)"], [41.9, "transform:translateX(0px)"]];
-for (let i = 0; i < 8; i++) rumble.push([42 + i * 0.5, `transform:translateX(${i % 2 ? 1.6 : -1.6}px)`]);
-rumble.push([46.1, "transform:translateX(0px)"], [100, "transform:translateX(0px)"]);
-anim(".dh-shake", rumble);
-
-for (const [i, dx] of [-70, -36, 36, 70].entries()) {
-  const sx = dx < 0 ? -1 : 1;
-  anim(`.dh-gp${i}`, [
-    [0, `${hide};transform:translate(${sx * 14}px,0px) scale(.3)`],
-    [43, `${hide};transform:translate(${sx * 14}px,0px) scale(.3);${EASE_OUT}`],
-    [45, `${show};transform:translate(${dx * 0.6}px,-4px) scale(1)`],
-    [53, `${hide};transform:translate(${dx * 1.15}px,-12px) scale(1.5)`],
-    [100, hide],
-  ]);
-}
+anim(".dh-glyph", [
+  [0, `${hide};${pivot(0, 0, 0.88)}`],
+  [39.6, `${hide};${pivot(0, 0, 0.88)};${SPRING}`],
+  [41.5, `${show};${pivot(0, 0, 1)}`],
+  [100, `${show};${pivot(0, 0, 1)}`],
+]);
+anim(".dh-trail", [
+  [0, "stroke-dashoffset:1"],
+  [40.5, `stroke-dashoffset:1;${EASE_IO}`],
+  [45.5, "stroke-dashoffset:0"],
+  [100, "stroke-dashoffset:0"],
+]);
 
 // Flight: sampled from the curve so the path is smooth and the rocket always faces where it is going.
 const fly: Stop[] = [[0, "transform:translate(0px,0px) rotate(0deg) scale(1)"]];
@@ -240,25 +226,6 @@ anim(".dh-vanish", [
   [100, `${hide};transform:scale(.15)`],
 ]);
 
-// Trail puffs, dropped behind the rocket as it flies.
-const PUFFS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8].map((s) => {
-  const u = easeIO(s);
-  const [x, y] = bez(u);
-  const [dx, dy] = bezD(Math.max(u, 0.001));
-  const len = Math.hypot(dx, dy) || 1;
-  const sc = 1 - (1 - SCALE_END) * s;
-  return { s, x: x - (dx / len) * 92 * sc, y: y - (dy / len) * 92 * sc, r: 7 * sc + 2 };
-});
-PUFFS.forEach((p, i) => {
-  anim(`.dh-tp${i}`, [
-    [0, `${hide};transform:scale(.3)`],
-    [at(p.s), `${hide};transform:scale(.3);${EASE_OUT}`],
-    [at(p.s) + 1.2, `${show};transform:scale(1)`],
-    [at(p.s) + 9, `${hide};transform:scale(1.8)`],
-    [100, hide],
-  ]);
-});
-
 // The site builds itself in the window.
 anim(".dh-win", [
   [0, "opacity:.22"],
@@ -277,80 +244,51 @@ parts.forEach((name, i) => {
   ]);
 });
 anim(".dh-badge", [
-  [0, `${hide};${pivot(701, 64, 0.5)}`],
-  [75.5, `${hide};${pivot(701, 64, 0.5)}`],
-  [75.6, `${show};${pivot(701, 64, 0.5)};${SPRING}`],
-  [79.5, `${show};${pivot(701, 64, 1)}`],
-  [100, `${show};${pivot(701, 64, 1)}`],
+  [0, `${hide};${pivot(701, 54, 0.5)}`],
+  [75.5, `${hide};${pivot(701, 54, 0.5)}`],
+  [75.6, `${show};${pivot(701, 54, 0.5)};${SPRING}`],
+  [79.5, `${show};${pivot(701, 54, 1)}`],
+  [100, `${show};${pivot(701, 54, 1)}`],
 ]);
 anim(".dh-ring", [
-  [0, `${hide};${pivot(605, 200, 0.2)}`],
-  [70, `${hide};${pivot(605, 200, 0.2)};${EASE_OUT}`],
-  [70.2, `${show};${pivot(605, 200, 0.2)}`],
-  [75, `${hide};${pivot(605, 200, 1.9)}`],
+  [0, `${hide};${pivot(605, 190, 0.2)}`],
+  [70, `${hide};${pivot(605, 190, 0.2)};${EASE_OUT}`],
+  [70.2, `${show};${pivot(605, 190, 0.2)}`],
+  [75, `${hide};${pivot(605, 190, 1.9)}`],
   [100, hide],
 ]);
-
-// Captions under the stage.
-const caps: [number, number][] = [
-  [3, 25],
-  [25, 45],
-  [45, 70],
-  [70, 92],
-];
-caps.forEach(([a, b], i) => {
-  const stops: Stop[] = [
-    [0, hide],
-    [a, `${hide};transform:translateY(6px)`],
-    [a + 2, `${show};transform:translateY(0px)`],
-    [b - 1.5, `${show};transform:translateY(0px)`],
-    [b + 0.5, `${hide};transform:translateY(-6px)`],
-    [100, hide],
-  ];
-  if (i === 0) stops[1] = [a, `${hide};transform:translateY(6px)`];
-  anim(`.dh-cap${i}`, stops);
-});
 
 const CSS = `
 .dh svg *{transform-origin:0 0;transform-box:view-box}
 .dh-ink{stroke:rgb(var(--foreground));stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
 .dh-card{fill:rgb(var(--card))}
 .dh-red{fill:rgb(var(--accent))}
-.dh-soft{stroke:rgb(var(--foreground));stroke-opacity:.34;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:1;pathLength:1}
+.dh-pink{fill:rgb(var(--pink))}
+.dh-gold{fill:rgb(var(--gold))}
+.dh-soft{stroke:rgb(var(--foreground));stroke-opacity:.34;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:1}
 .dh-text{font-family:var(--font-sans);font-weight:700;fill:rgb(var(--foreground))}
-.dh-caps{position:relative;height:1.75rem}
-.dh-cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;letter-spacing:-.01em}
-.dh-cap0,.dh-cap1,.dh-cap2{opacity:0}
-.dh-flat,.dh-content,.dh-pent,.dh-gc,.dh-gsL,.dh-gsR,.dh-crease,.dh-flapLf,.dh-flapRf,.dh-flapLb,.dh-flapRb,
-.dh-finL,.dh-finR,.dh-port,.dh-flame,.dh-vanish,.dh-ring,.dh-gp0,.dh-gp1,.dh-gp2,.dh-gp3,
-.dh-tp0,.dh-tp1,.dh-tp2,.dh-tp3,.dh-tp4,.dh-tp5,.dh-tp6,.dh-tp7{opacity:0}
-.dh-flick{transform-origin:0 82px;animation:dhflick .18s ease-in-out infinite alternate}
-@keyframes dhflick{from{transform:scaleY(1)}to{transform:scaleY(.8)}}
+.dh-trail{stroke-dasharray:1}
+.dh-flat,.dh-content,.dh-pent,.dh-gk,.dh-gwL,.dh-gwR,.dh-wbL,.dh-wbR,.dh-foldline,.dh-crease,
+.dh-flapLf,.dh-flapRf,.dh-flapLb,.dh-flapRb,.dh-glyph,.dh-vanish,.dh-turn,.dh-ring{opacity:0}
 @media (prefers-reduced-motion:reduce){
   .dh *,.dh{animation:none!important}
 }
 ${rules.join("\n")}
 `;
 
-const LINES = [
-  "M-40 22H40",
-  "M-40 38H34",
-  "M-40 54H40",
-  "M-40 70H22",
-  "M-5 4H38",
-  "M-5 -10H30",
-];
+const LINES = ["M-40 22H40", "M-40 38H34", "M-40 54H40", "M-40 70H22", "M-5 4H38", "M-5 -10H30"];
 
 const PENT = "0,-80 50,-30 50,80 -50,80 -50,-30";
 const FLAP_L = "-50,-80 0,-80 -50,-30";
 const FLAP_R = "50,-80 0,-80 50,-30";
 const NOSE_L = "0,-30 0,-80 -50,-30";
 const NOSE_R = "0,-30 0,-80 50,-30";
-
-const CAPTIONS = ["Your resume", "Folded into a rocket", "Launched", "Live at your own link"] as const;
+// Second fold: the lines run from the tip to the side edges, bisecting the angle to the centre line.
+const TRI_L = "0,-80 -50,-30 -50,40.7";
+const TRI_R = "0,-80 50,-30 50,40.7";
 
 function Body() {
-  // The finished rocket body (paper, red nose) before any strip is clipped away.
+  // The sheet after the first fold: paper with the red underside of the folded corners.
   return (
     <>
       <polygon points={PENT} className="dh-card dh-ink" />
@@ -365,21 +303,21 @@ export function DeployHero({ className = "" }: { className?: string }) {
     <div className={`dh ${className}`}>
       <style>{CSS}</style>
       <svg
-        viewBox="0 0 800 440"
+        viewBox="0 0 800 420"
         role="img"
-        aria-label="A paper resume folds into a rocket, launches, and lands as a live portfolio website."
+        aria-label="A paper resume folds into a paper plane, flies off, and lands as a live portfolio website."
         className="mx-auto block h-auto w-full max-w-2xl"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <clipPath id="dh-clip-c">
-            <rect x="-25" y="-90" width="50" height="180" />
+          <clipPath id="dh-clip-k">
+            <polygon points="0,-80 -60,64.7 -60,90 60,90 60,64.7" />
           </clipPath>
-          <clipPath id="dh-clip-l">
-            <rect x="-60" y="-90" width="35" height="180" />
+          <clipPath id="dh-clip-wl">
+            <polygon points="0,-80 -60,-80 -60,64.7" />
           </clipPath>
-          <clipPath id="dh-clip-r">
-            <rect x="25" y="-90" width="35" height="180" />
+          <clipPath id="dh-clip-wr">
+            <polygon points="0,-80 60,-80 60,64.7" />
           </clipPath>
           <g id="dh-body">
             <Body />
@@ -387,62 +325,44 @@ export function DeployHero({ className = "" }: { className?: string }) {
         </defs>
 
         <g className="dh-stage">
-          {/* Destination: the live site, faint until the rocket arrives. */}
+          {/* Destination: the live site, faint until the plane arrives. */}
           <g className="dh-win">
-            <rect x="470" y="70" width="270" height="260" rx="16" className="dh-card dh-ink" />
+            <rect x="470" y="60" width="270" height="260" rx="16" className="dh-card dh-ink" />
             <g className="dh-p-toolbar">
-              <path d="M470 106H740" className="dh-ink" strokeOpacity=".35" strokeWidth="3" />
-              {[492, 508, 524].map((x) => (
-                <circle key={x} cx={x} cy="88" r="4.5" className="dh-red" />
+              <path d="M470 96H740" className="dh-ink" strokeOpacity=".35" strokeWidth="3" />
+              {[492, 508, 524].map((x, i) => (
+                <circle key={x} cx={x} cy="78" r="4.5" className={i === 0 ? "dh-red" : i === 1 ? "dh-gold" : "dh-pink"} />
               ))}
             </g>
             <g className="dh-p-pill">
-              <rect x="545" y="78" width="160" height="20" rx="10" className="dh-ink" fill="none" strokeOpacity=".4" strokeWidth="2.5" />
-              <text x="557" y="92.5" fontSize="11" className="dh-text">
+              <rect x="545" y="68" width="160" height="20" rx="10" className="dh-ink" fill="none" strokeOpacity=".4" strokeWidth="2.5" />
+              <text x="557" y="82.5" fontSize="11" className="dh-text">
                 you.shipfolio.xyz
               </text>
             </g>
-            <rect x="494" y="128" width="180" height="15" rx="7.5" className="dh-p-h1 dh-ink" fill="rgb(var(--foreground))" strokeWidth="0" />
-            <rect x="494" y="152" width="124" height="11" rx="5.5" className="dh-p-h2" fill="rgb(var(--foreground))" fillOpacity=".34" />
-            <rect x="494" y="182" width="222" height="68" rx="12" className="dh-p-block dh-red" fillOpacity=".16" />
+            <rect x="494" y="118" width="180" height="15" rx="7.5" className="dh-p-h1" fill="rgb(var(--foreground))" />
+            <rect x="494" y="142" width="124" height="11" rx="5.5" className="dh-p-h2" fill="rgb(var(--foreground))" fillOpacity=".34" />
+            <rect x="494" y="172" width="222" height="68" rx="12" className="dh-p-block dh-pink" />
             {[494, 572, 650].map((x, i) => (
-              <rect key={x} x={x} y="266" width="66" height="44" rx="10" className={`dh-p-t${i}`} fill="rgb(var(--foreground))" fillOpacity=".1" />
+              <rect key={x} x={x} y="256" width="66" height="44" rx="10" className={`dh-p-t${i} ${i === 0 ? "dh-gold" : i === 1 ? "dh-red" : "dh-pink"}`} fillOpacity={i === 1 ? 0.85 : 1} />
             ))}
           </g>
 
-          {/* Pad smoke and flight trail. */}
-          <g transform="translate(185 235)">
-            {[-70, -36, 36, 70].map((dx, i) => (
-              <circle key={dx} cx={dx < 0 ? -18 : 18} cy="104" r={i === 1 || i === 2 ? 16 : 12} className={`dh-gp${i} dh-card dh-ink`} strokeWidth="3.5" />
-            ))}
-            {PUFFS.map((p, i) => (
-              <circle key={p.s} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.r.toFixed(1)} className={`dh-tp${i} dh-card dh-ink`} strokeWidth="3" />
-            ))}
-
+          <g transform="translate(185 215)">
             <g className="dh-fly">
-              <g className="dh-vanish dh-vanish-keep">
-                <g className="dh-shake">
-                  <g transform="scale(1.15)">
-                    {/* Engine flame and fins sit behind the body. */}
-                    <g className="dh-flame">
-                      <g className="dh-flick">
-                        <path d="M-15 82C-15 112 -5 130 0 152C5 130 15 112 15 82Z" className="dh-red dh-ink" />
-                        <path d="M-6 84C-6 102 -2 112 0 124C2 112 6 102 6 84Z" className="dh-card" />
-                      </g>
+              <g className="dh-vanish">
+                <g transform="scale(1.15)">
+                  <g className="dh-drop">
+                    <rect x="-50" y="-80" width="100" height="160" className="dh-flat dh-card dh-ink" />
+                    <g className="dh-content">
+                      <circle cx="-26" cy="-8" r="11" className="dh-red" />
+                      {LINES.map((d, i) => (
+                        <path key={d} d={d} pathLength={1} className={`dh-soft dh-line${i}`} />
+                      ))}
                     </g>
-                    <polygon points="-25,28 -54,80 -25,72" className="dh-finL dh-red dh-ink" />
-                    <polygon points="25,28 54,80 25,72" className="dh-finR dh-red dh-ink" />
+                  </g>
 
-                    <g className="dh-drop">
-                      <rect x="-50" y="-80" width="100" height="160" className="dh-flat dh-card dh-ink" />
-                      <g className="dh-content">
-                        <circle cx="-26" cy="-8" r="11" className="dh-red" />
-                        {LINES.map((d, i) => (
-                          <path key={d} d={d} pathLength={1} className={`dh-soft dh-line${i}`} />
-                        ))}
-                      </g>
-                    </g>
-
+                  <g className="dh-turn">
                     {/* Fold 1: the top corners. */}
                     <polygon points={PENT} className="dh-pent dh-card dh-ink" />
                     <polygon points={FLAP_L} className="dh-flapLf dh-card dh-ink" />
@@ -450,19 +370,30 @@ export function DeployHero({ className = "" }: { className?: string }) {
                     <polygon points={FLAP_L} className="dh-flapLb dh-red dh-ink" />
                     <polygon points={FLAP_R} className="dh-flapRb dh-red dh-ink" />
 
-                    {/* Fold 2: the side flaps. */}
-                    <g className="dh-gc" clipPath="url(#dh-clip-c)">
+                    {/* Fold 2: the slanted edges to the centre line. */}
+                    <g className="dh-gk" clipPath="url(#dh-clip-k)">
                       <use href="#dh-body" />
                     </g>
-                    <g className="dh-gsL" clipPath="url(#dh-clip-l)">
+                    <g className="dh-gwL" clipPath="url(#dh-clip-wl)">
                       <use href="#dh-body" />
                     </g>
-                    <g className="dh-gsR" clipPath="url(#dh-clip-r)">
+                    <g className="dh-gwR" clipPath="url(#dh-clip-wr)">
                       <use href="#dh-body" />
                     </g>
-                    <path d="M-25 -55V80M25 -55V80" className="dh-crease dh-ink" fill="none" />
+                    <polygon points={TRI_L} className="dh-wbL dh-pink dh-ink" />
+                    <polygon points={TRI_R} className="dh-wbR dh-pink dh-ink" />
+                    <path d="M0 -80L-50 40.7M0 -80L50 40.7" className="dh-foldline dh-ink" fill="none" />
+                    <path d="M0 -80V80" className="dh-crease dh-ink" fill="none" />
+                  </g>
 
-                    <circle cx="0" cy="-5" r="12" className="dh-port dh-card dh-ink" />
+                  {/* The finished plane: the brand mark, pointing up until it banks away. */}
+                  <g className="dh-glyph">
+                    <g transform="scale(.36) rotate(-75) translate(-457 -321)" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={PLANE_TRAIL} pathLength={1} fill="none" stroke="rgb(var(--accent))" strokeWidth="18" className="dh-trail" />
+                      <path d={PLANE_UPPER_WING} className="dh-card" stroke="rgb(var(--foreground))" strokeWidth="13" />
+                      <path d={PLANE_LOWER_WING} className="dh-red" stroke="rgb(var(--foreground))" strokeWidth="13" />
+                      <path d={PLANE_FOLD} fill="none" stroke="rgb(var(--foreground))" strokeWidth="11" />
+                    </g>
                   </g>
                 </g>
               </g>
@@ -470,25 +401,16 @@ export function DeployHero({ className = "" }: { className?: string }) {
           </g>
 
           {/* Arrival: a ring bursts, then the site finishes building and goes LIVE. */}
-          <circle cx="605" cy="200" r="60" fill="none" strokeWidth="5" className="dh-ring" stroke="rgb(var(--accent))" />
+          <circle cx="605" cy="190" r="60" fill="none" strokeWidth="5" className="dh-ring" stroke="rgb(var(--accent))" />
           <g className="dh-badge">
-            <rect x="662" y="50" width="78" height="28" rx="14" className="dh-red" />
-            <circle cx="680" cy="64" r="4.5" className="dh-card" />
-            <text x="690" y="69" fontSize="13" letterSpacing=".06em" className="dh-text" fill="#fff" style={{ fill: "rgb(var(--accent-foreground))" }}>
+            <rect x="662" y="40" width="78" height="28" rx="14" className="dh-red" />
+            <circle cx="680" cy="54" r="4.5" className="dh-card" />
+            <text x="690" y="59" fontSize="13" letterSpacing=".06em" className="dh-text">
               LIVE
             </text>
           </g>
         </g>
       </svg>
-
-      <div className="dh-caps text-sm text-foreground sm:text-base" aria-hidden="true">
-        {CAPTIONS.map((c, i) => (
-          <span key={c} className={`dh-cap dh-cap${i}`}>
-            <span className="mr-2 text-accent">{i + 1}</span>
-            {c}
-          </span>
-        ))}
-      </div>
     </div>
   );
 }

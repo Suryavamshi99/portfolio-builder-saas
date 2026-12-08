@@ -28,7 +28,7 @@ const STEPS = [
     n: "2",
     title: "Tell us the style",
     body: "Get a one-of-a-kind design, or ask for the look of a company you admire.",
-    tone: "bg-accent/10",
+    tone: "bg-pink",
   },
   {
     n: "3",
@@ -200,14 +200,14 @@ export function GuestLanding() {
       </section>
 
       {/* Brand-blue ticker band */}
-      <section aria-label="Highlights" className="overflow-hidden rounded-[2rem] bg-accent text-white py-8 sm:py-12">
+      <section aria-label="Highlights" className="overflow-hidden rounded-[2rem] bg-accent text-foreground py-8 sm:py-12">
         <div className="marquee-track" aria-hidden="true">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex shrink-0 items-center">
               {BAND.map((word) => (
                 <span key={`${copy}-${word}`} className="flex items-center">
                   <span className="px-6 font-display text-3xl font-medium tracking-[-0.04em] sm:px-10 sm:text-5xl">{word}</span>
-                  <span className="size-4 rounded-full bg-white sm:size-5" />
+                  <span className="size-4 rounded-full bg-gold sm:size-5" />
                 </span>
               ))}
             </div>
@@ -218,13 +218,13 @@ export function GuestLanding() {
 
       {/* Two big promises */}
       <section className="grid gap-5 md:grid-cols-2">
-        <Reveal className="flex min-h-96 flex-col justify-end gap-4 rounded-[2rem] bg-foreground p-8 text-background">
+        <Reveal className="flex min-h-96 flex-col justify-end gap-4 rounded-[2rem] bg-gold p-8 text-foreground">
           <h3 className="font-display text-2xl font-medium leading-[1.15] tracking-[-0.03em] sm:text-3xl">
             Build it free.
             <br />
             Pay only to publish.
           </h3>
-          <p className="max-w-xs text-sm leading-relaxed text-background/75">
+          <p className="max-w-xs text-sm leading-relaxed text-foreground/75">
             See the whole portfolio before you spend anything. Your private preview is always free.
           </p>
           <div>
@@ -267,14 +267,14 @@ export function GuestLanding() {
       <Reveal className="rounded-[2rem] bg-foreground px-6 py-16 text-center text-background sm:py-24">
         <div className="mx-auto max-w-2xl space-y-7">
           <h2 className="font-display text-2xl font-medium leading-[1.15] tracking-[-0.03em] sm:text-5xl">
-            Ready to put your work <span className="rounded-md bg-accent px-2 text-white">online?</span>
+            Ready to put your work <span className="rounded-md bg-gold px-2 text-foreground">online?</span>
           </h2>
           {launchMode === "waitlist" ? (
             <div className="flex justify-center">
               <WaitlistCta source="bottom-banner" buttonLabel="Join the waitlist" />
             </div>
           ) : (
-            <Button asChild size="lg" className="gap-2 bg-accent text-white hover:bg-accent/90">
+            <Button asChild size="lg" className="gap-2 bg-gold text-foreground hover:bg-gold/90">
               <Link to="/login" search={{ redirect: "/onboarding" }}>
                 Create my portfolio
                 <ArrowRight className="size-4" />
