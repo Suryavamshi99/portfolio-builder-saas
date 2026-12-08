@@ -6,7 +6,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { AuthProvider } from "@/lib/auth";
 import { Navbar } from "@/components/layout/Navbar";
 import { BuildReadyPopup } from "@/components/notify/BuildReadyPopup";
@@ -134,6 +134,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // The page transition grows out of wherever the pointer last went down.
+  useEffect(() => {
+    const mark = (e: PointerEvent) => {
+      const root = document.documentElement;
+      root.style.setProperty("--x", `${e.clientX}px`);
+      root.style.setProperty("--y", `${e.clientY}px`);
+    };
+    document.addEventListener("pointerdown", mark, { passive: true });
+    return () => document.removeEventListener("pointerdown", mark);
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

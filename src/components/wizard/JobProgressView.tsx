@@ -1,4 +1,5 @@
 import * as React from "react";
+import { PlaneLoader } from "@/components/ui/plane-loader";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -192,7 +193,7 @@ export function JobProgressView({
         </div>
       )}
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Loader2 className="size-3.5 animate-spin text-accent" />
+        <PlaneLoader size="sm" />
         <span>Sticking to the facts on your resume — nothing made up</span>
       </div>
       <NotifyToggle />

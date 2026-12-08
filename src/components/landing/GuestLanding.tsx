@@ -89,7 +89,7 @@ export function GuestLanding() {
     <div className="space-y-24 pb-6 sm:space-y-32">
       {/* Hero: one headline, a fan of real looks, one action. */}
       <section className="flex flex-col items-center text-center">
-        <Logo size="xl" className="mb-8" />
+        <Logo size="xl" animate float className="mb-8" />
         <h1
           className="max-w-4xl font-display text-[1.9rem] font-medium leading-[1.12] tracking-[-0.03em] text-foreground sm:text-5xl md:text-6xl"
           style={{ textWrap: "balance" }}

@@ -3,7 +3,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, AlertCircle, RefreshCw } from "lucide-react";
+import { AlertCircle, RefreshCw } from "lucide-react";
+import { PlaneLoader } from "@/components/ui/plane-loader";
 import { isPortfolioReady } from "@/lib/portfolio-gate";
 
 export const Route = createFileRoute("/studio")({
@@ -67,8 +68,7 @@ function StudioRoute() {
   if (state.status === "loading") {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center" role="status">
-        <Loader2 className="size-8 animate-spin text-accent" aria-hidden="true" />
-        <p className="text-sm text-muted-foreground">Loading your portfolio draft…</p>
+        <PlaneLoader label="Loading your portfolio draft…" />
       </div>
     );
   }
@@ -102,10 +102,7 @@ function StudioRoute() {
   if (!isPortfolioReady(state.html)) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center" role="status">
-        <Loader2 className="size-8 animate-spin text-accent" aria-hidden="true" />
-        <p className="text-sm text-muted-foreground">
-          No portfolio yet — taking you to the wizard…
-        </p>
+        <PlaneLoader label="No portfolio yet, taking you to the wizard…" />
       </div>
     );
   }
@@ -138,8 +135,7 @@ function StudioClient({
   if (!Cmp) {
     return (
       <div className="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-center" role="status">
-        <Loader2 className="size-6 animate-spin text-accent" />
-        <span className="text-xs text-muted-foreground">Preparing editor…</span>
+        <PlaneLoader size="sm" label="Preparing editor…" />
       </div>
     );
   }
