@@ -10,7 +10,7 @@ const logoPaths = fs.readFileSync("src/components/layout/logo-paths.ts", "utf8")
 const gp = (n) => logoPaths.match(new RegExp(`export const ${n} = "([^"]+)"`))[1];
 const SHIP = gp("SHIP_PATH"), FOLIO = gp("FOLIO_PATH");
 
-const PAPER = "#0B0D12", INK = "#F6F6F3", ACC = "#3457E8";
+const PAPER = "#14110E", INK = "#F5EFE4", ACC = "#E9573C";
 const W = { wing: 34, fold: 27, trail: 26 };
 const plane = ({ ink = INK, accent = ACC, trail = true, flat = false } = {}) =>
   `<g stroke-linecap="round" stroke-linejoin="round">` +
@@ -30,7 +30,7 @@ const fav = (vb) => head(vb, `<rect x="-900" y="-900" width="3000" height="3000"
   `<g stroke-linecap="round" stroke-linejoin="round"><path d="${P.up}" fill="none" stroke="${INK}" stroke-width="44"/><path d="${P.lo}" fill="${ACC}" stroke="${INK}" stroke-width="44"/><path d="${P.fold}" fill="none" stroke="${INK}" stroke-width="36"/></g></svg>`;
 out["favicon.svg"] = fav("170 90 580 420");
 // Lockup (horizontal): plane in the 256 slot, outlined wordmark with Aurora "folio".
-const lockup = (inkWord) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 793 256"><title>Shipfolio</title><defs><linearGradient id="a" gradientUnits="userSpaceOnUse" x1="498" y1="60" x2="753" y2="200"><stop offset="0%" stop-color="#3457E8"/><stop offset="50%" stop-color="#06B6D4"/><stop offset="100%" stop-color="#34D399"/></linearGradient></defs><g transform="matrix(0.329 0 0 0.329 -1.6 22.7)">${plane({ ink: inkWord })}</g><path fill="${inkWord}" d="${SHIP}"/><path fill="url(#a)" d="${FOLIO}"/></svg>`;
+const lockup = (inkWord) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 793 256"><title>Shipfolio</title><g transform="matrix(0.329 0 0 0.329 -1.6 22.7)">${plane({ ink: inkWord })}</g><path fill="${inkWord}" d="${SHIP}"/><path fill="${ACC}" d="${FOLIO}"/></svg>`;
 out["lockup-horizontal-reversed.svg"] = lockup(INK);
 out["lockup-horizontal-color.svg"] = lockup("#14161C");
 
@@ -56,7 +56,7 @@ const ico = async (file) => {
 };
 await ico("public/favicon.ico"); await ico("brand/logo/web/favicon.ico");
 // Social share image 1200x630: lockup centred on paper.
-const og = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630"><defs><linearGradient id="a" gradientUnits="userSpaceOnUse" x1="498" y1="60" x2="753" y2="200"><stop offset="0%" stop-color="#3457E8"/><stop offset="50%" stop-color="#06B6D4"/><stop offset="100%" stop-color="#34D399"/></linearGradient></defs><rect width="1200" height="630" fill="${PAPER}"/><g transform="translate(25.1 119.4) scale(1.45)"><g transform="matrix(0.329 0 0 0.329 -1.6 22.7)">${plane()}</g><path fill="${INK}" d="${SHIP}"/><path fill="url(#a)" d="${FOLIO}"/></g></svg>`;
+const og = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630"><rect width="1200" height="630" fill="${PAPER}"/><g transform="translate(25.1 119.4) scale(1.45)"><g transform="matrix(0.329 0 0 0.329 -1.6 22.7)">${plane()}</g><path fill="${INK}" d="${SHIP}"/><path fill="${ACC}" d="${FOLIO}"/></g></svg>`;
 fs.writeFileSync("brand/logo/scribble/og-image.svg", og);
 await sharp(Buffer.from(og), { density: 144 }).resize(1200, 630).png().toFile("public/og-image.png");
 fs.copyFileSync("public/og-image.png", "brand/logo/web/og-image.png");

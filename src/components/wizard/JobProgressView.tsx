@@ -174,7 +174,7 @@ export function JobProgressView({
   return (
     <div className="relative overflow-hidden flex flex-col items-center justify-center gap-5 rounded-3xl border border-border bg-card p-8 text-center">
       <div className="relative">
-        <div className="flex size-28 items-center justify-center rounded-full bg-gradient-to-br from-aurora-blue via-aurora-cyan to-aurora-mint">
+        <div className="flex size-28 items-center justify-center rounded-full bg-accent">
           <Sparkles className="size-9 animate-pulse text-white" />
         </div>
       </div>
@@ -185,7 +185,7 @@ export function JobProgressView({
       {percent !== null && progress && (
         <div className="w-full max-w-sm space-y-1.5" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label="Build progress">
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-border">
-            <div className="h-full rounded-full bg-gradient-to-r from-aurora-blue via-aurora-cyan to-aurora-mint transition-all duration-700" style={{ width: `${percent}%` }} />
+            <div className="h-full rounded-full bg-accent transition-all duration-700" style={{ width: `${percent}%` }} />
           </div>
           <p className="text-[11px] text-muted-foreground">
             Step {Math.min(progress.done + 1, progress.total)} of {progress.total}. Free builds take a few minutes. You can close this page; we keep building and it will be here when you come back.
