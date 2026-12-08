@@ -69,7 +69,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Turn your resume into a live, interactive portfolio in seconds. Instant hosting, custom domains, or export anywhere.",
       },
-      { name: "theme-color", content: "#0B0D12" },
+      { name: "theme-color", content: "#14110E" },
       // Social share card (Slack, X, LinkedIn, WhatsApp): the image must be an absolute URL.
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Shipfolio" },
@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Unbounded:wght@300..700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
     ],

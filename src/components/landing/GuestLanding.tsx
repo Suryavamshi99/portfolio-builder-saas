@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/layout/Logo";
+import { DeployHero } from "@/components/landing/DeployHero";
 import { WaitlistCta } from "@/components/waitlist/WaitlistCta";
 import { PricingSection } from "@/components/billing/PricingSection";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
@@ -27,7 +28,7 @@ const STEPS = [
     n: "2",
     title: "Tell us the style",
     body: "Get a one-of-a-kind design, or ask for the look of a company you admire.",
-    tone: "bg-aurora-mint",
+    tone: "bg-accent/10",
   },
   {
     n: "3",
@@ -89,7 +90,7 @@ export function GuestLanding() {
     <div className="space-y-24 pb-6 sm:space-y-32">
       {/* Hero: one headline, a fan of real looks, one action. */}
       <section className="flex flex-col items-center text-center">
-        <Logo size="xl" animate float className="mb-8" />
+        <DeployHero className="mb-6 w-full" />
         <h1
           className="max-w-4xl font-display text-[1.9rem] font-medium leading-[1.12] tracking-[-0.03em] text-foreground sm:text-5xl md:text-6xl"
           style={{ textWrap: "balance" }}
@@ -183,7 +184,7 @@ export function GuestLanding() {
                     loading="lazy"
                     className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-aurora-mint px-3 py-1 text-[11px] font-semibold text-foreground">Real site</span>
+                  <span className="absolute left-3 top-3 rounded-full bg-card px-3 py-1 text-[11px] font-semibold text-foreground">Real site</span>
                 </div>
                 <div className="space-y-0.5 px-2 pt-3">
                   <p className="flex items-center gap-1.5 text-base font-semibold tracking-[-0.02em]">
@@ -199,7 +200,7 @@ export function GuestLanding() {
       </section>
 
       {/* Brand-blue ticker band */}
-      <section aria-label="Highlights" className="overflow-hidden rounded-[2rem] bg-aurora-blue text-white py-8 sm:py-12">
+      <section aria-label="Highlights" className="overflow-hidden rounded-[2rem] bg-accent text-white py-8 sm:py-12">
         <div className="marquee-track" aria-hidden="true">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex shrink-0 items-center">
@@ -217,13 +218,13 @@ export function GuestLanding() {
 
       {/* Two big promises */}
       <section className="grid gap-5 md:grid-cols-2">
-        <Reveal className="flex min-h-96 flex-col justify-end gap-4 rounded-[2rem] bg-aurora-cyan p-8 text-foreground">
+        <Reveal className="flex min-h-96 flex-col justify-end gap-4 rounded-[2rem] bg-foreground p-8 text-background">
           <h3 className="font-display text-2xl font-medium leading-[1.15] tracking-[-0.03em] sm:text-3xl">
             Build it free.
             <br />
             Pay only to publish.
           </h3>
-          <p className="max-w-xs text-sm leading-relaxed text-foreground/75">
+          <p className="max-w-xs text-sm leading-relaxed text-background/75">
             See the whole portfolio before you spend anything. Your private preview is always free.
           </p>
           <div>
@@ -266,14 +267,14 @@ export function GuestLanding() {
       <Reveal className="rounded-[2rem] bg-foreground px-6 py-16 text-center text-background sm:py-24">
         <div className="mx-auto max-w-2xl space-y-7">
           <h2 className="font-display text-2xl font-medium leading-[1.15] tracking-[-0.03em] sm:text-5xl">
-            Ready to put your work <span className="rounded-md bg-aurora-mint px-2 text-foreground">online?</span>
+            Ready to put your work <span className="rounded-md bg-accent px-2 text-white">online?</span>
           </h2>
           {launchMode === "waitlist" ? (
             <div className="flex justify-center">
               <WaitlistCta source="bottom-banner" buttonLabel="Join the waitlist" />
             </div>
           ) : (
-            <Button asChild size="lg" className="gap-2 bg-aurora-mint text-foreground hover:bg-aurora-mint/85">
+            <Button asChild size="lg" className="gap-2 bg-accent text-white hover:bg-accent/90">
               <Link to="/login" search={{ redirect: "/onboarding" }}>
                 Create my portfolio
                 <ArrowRight className="size-4" />
