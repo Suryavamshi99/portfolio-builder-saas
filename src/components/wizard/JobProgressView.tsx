@@ -175,7 +175,7 @@ export function JobProgressView({
     <div className="relative overflow-hidden flex flex-col items-center justify-center gap-5 rounded-3xl border border-border bg-card p-8 text-center">
       <div className="relative">
         <div className="flex size-28 items-center justify-center rounded-full bg-accent">
-          <Sparkles className="size-9 animate-pulse text-white" />
+          <Sparkles className="size-9 animate-pulse text-accent-foreground" />
         </div>
       </div>
       <div className="space-y-1.5 max-w-sm">

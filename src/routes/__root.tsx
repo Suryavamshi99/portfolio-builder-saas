@@ -69,7 +69,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Turn your resume into a live, interactive portfolio in seconds. Instant hosting, custom domains, or export anywhere.",
       },
-      { name: "theme-color", content: "#14110E" },
+      { name: "theme-color", content: "#1A1114" },
       // Social share card (Slack, X, LinkedIn, WhatsApp): the image must be an absolute URL.
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Shipfolio" },
