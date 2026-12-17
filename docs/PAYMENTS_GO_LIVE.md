@@ -83,6 +83,6 @@ Side benefits: a one-time payment has a far lower Dodo minimum than a subscripti
 4. Renewal reminder emails (no email service yet; promised in `/terms`: 30-day price-change notice). India is manual renewal, so these matter.
 5. Early renewal for India: checkout refuses a second purchase while hosting is active (`409 already_subscribed`), so a user can only renew after the term ends (14-day grace). Consider allowing renewal in the last 30 days.
 6. Docs: `API.md` still describes the older flow.
-7. Supabase advisor items from earlier (`upload_deletion_warnings` RLS, anon-callable retention functions) still wait on owner OK.
+7. ~~Supabase advisor items (`upload_deletion_warnings` RLS, anon-callable retention functions)~~ fixed 2026-12-17 by `0022_enable_rls_upload_deletion_warnings.sql`. Still open: turn on leaked-password protection in the Supabase dashboard (Auth, Password security).
 8. Tighten Preview env scope for the Dodo variables (section 3).
 9. Consider UPI note near the Upgrade button is no longer needed for India (no mandate).

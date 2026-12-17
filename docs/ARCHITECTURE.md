@@ -315,6 +315,7 @@ revoke all on public.<table_name> from anon, authenticated;
 | `0019_admin_audit_log.sql` | `admin_audit_log` | Append-only record of admin actions and sign-ins. RLS enabled, privileges revoked. |
 | `0020_admin_security.sql` | `admin_security`, `admin_login_attempts` | Admin 2FA secret (encrypted), recovery hashes, session epoch, login lockout attempts. RLS enabled, privileges revoked. |
 | `0021_hosting_subscriptions.sql` | `hosting_subscriptions`, `webhook_events`, `purchases.kind`, `purchases.refunded_at` | Hosting term per user (`grace_until`) and processed Dodo webhook ids. RLS enabled, all privileges revoked from `anon` and `authenticated`; written only by the service-role webhook and cron. |
+| `0022_enable_rls_upload_deletion_warnings.sql` | `upload_deletion_warnings` | Enables RLS and revokes `anon`/`authenticated` access (server-only; written by the cron function). Also revokes `EXECUTE` on the retention and one-off grant `SECURITY DEFINER` functions from `public`, `anon`, `authenticated`. |
 
 ## 8. Admin console security
 Admin identity is separate from user auth: env credentials + TOTP 2FA, 8 h / 30 min-idle `__Host-` cookie with a DB epoch for sign-out-everywhere, 5-minute step-up (password + code) for destructive actions, DB-backed lockout, reasons and an append-only audit log, no impersonation, user HTML only in an empty-sandbox iframe. Details: [`ADMIN.md`](./ADMIN.md).
